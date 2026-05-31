@@ -1,0 +1,141 @@
+{
+  "id": "fi_collar",
+  "name": "Fi Collar",
+  "version": "0.1.0",
+  "description": "Display step count and sleep stats from a Fi Smart Dog Collar.",
+  "author": "FiestaBoard Team",
+  "icon": "dog",
+  "category": "health",
+  "repository": "https://github.com/Fiestaboard/fiestaboard-plugin--fi-collar",
+  "documentation": "README.md",
+  "min_refresh_seconds": 300,
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "title": "Enabled",
+        "default": false
+      },
+      "email": {
+        "type": "string",
+        "title": "Fi Account Email",
+        "description": "Email address for your Fi account (tryfi.com)."
+      },
+      "password": {
+        "type": "string",
+        "title": "Fi Account Password",
+        "description": "Password for your Fi account.",
+        "ui:widget": "password"
+      },
+      "pet_name": {
+        "type": "string",
+        "title": "Pet Name (optional)",
+        "description": "Name of the pet to track. Leave blank to use the first pet on the account."
+      },
+      "refresh_seconds": {
+        "type": "integer",
+        "title": "Refresh Interval (seconds)",
+        "description": "How often to refresh stats. The Fi backend is unofficial; do not poll too aggressively.",
+        "default": 600,
+        "minimum": 300
+      }
+    },
+    "required": [
+      "email",
+      "password"
+    ]
+  },
+  "env_vars": [
+    {
+      "name": "FI_EMAIL",
+      "required": false,
+      "description": "Fi account email (can also be set in UI)"
+    },
+    {
+      "name": "FI_PASSWORD",
+      "required": false,
+      "description": "Fi account password (can also be set in UI)"
+    }
+  ],
+  "variables": {
+    "groups": {
+      "activity": {
+        "label": "Activity"
+      },
+      "rest": {
+        "label": "Rest"
+      },
+      "pet": {
+        "label": "Pet"
+      }
+    },
+    "simple": {
+      "pet_name": {
+        "description": "The pet's name",
+        "type": "string",
+        "max_length": 22,
+        "group": "pet",
+        "example": "Daisy"
+      },
+      "steps": {
+        "description": "Today's step count",
+        "type": "string",
+        "max_length": 22,
+        "group": "activity",
+        "example": "8421"
+      },
+      "step_goal": {
+        "description": "Today's step goal",
+        "type": "string",
+        "max_length": 22,
+        "group": "activity",
+        "example": "10000"
+      },
+      "steps_pct": {
+        "description": "Percent of step goal achieved",
+        "type": "string",
+        "max_length": 22,
+        "group": "activity",
+        "example": "84%"
+      },
+      "distance_m": {
+        "description": "Today's distance in meters",
+        "type": "string",
+        "max_length": 22,
+        "group": "activity",
+        "example": "4231"
+      },
+      "sleep_hours": {
+        "description": "Time spent sleeping today",
+        "type": "string",
+        "max_length": 22,
+        "group": "rest",
+        "example": "8h 12m"
+      },
+      "nap_hours": {
+        "description": "Time spent napping today",
+        "type": "string",
+        "max_length": 22,
+        "group": "rest",
+        "example": "1h 45m"
+      },
+      "total_rest_hours": {
+        "description": "Total rest (sleep + nap) today",
+        "type": "string",
+        "max_length": 22,
+        "group": "rest",
+        "example": "9h 57m"
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "src": "docs/board-display.png",
+      "alt": "Fi Collar stats displayed on a Vestaboard",
+      "caption": "Step count and sleep stats from the Fi collar",
+      "primary": true
+    }
+  ],
+  "api_docs": "https://github.com/sbabcock23/pytryfi"
+}
