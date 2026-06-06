@@ -124,11 +124,11 @@ class FiCollarPlugin(PluginBase):
             return PluginResult(
                 available=True,
                 data={
-                    "pet_name": (pet_name or "")[:22],
-                    "steps": str(steps)[:22],
-                    "step_goal": str(step_goal)[:22],
-                    "steps_pct": f"{steps_pct}%"[:22],
-                    "distance_m": str(distance_m)[:22],
+                    "pet_name": pet_name or "",
+                    "steps": str(steps),
+                    "step_goal": str(step_goal),
+                    "steps_pct": f"{steps_pct}%",
+                    "distance_m": str(distance_m),
                     "sleep_hours": _fmt_duration(sleep_sec),
                     "nap_hours": _fmt_duration(nap_sec),
                     "total_rest_hours": _fmt_duration(sleep_sec + nap_sec),
